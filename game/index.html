@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloamwick Hedge — a lantern maze</title>
+<meta name="description" content="Gloamwick Hedge: a dusk hedge maze. Carry your lantern to the golden gate, gather fireflies, and ink the map as you go.">
+<link rel="stylesheet" href="hedge.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="title-block">
+      <h1>Gloamwick Hedge</h1>
+      <p class="tagline">Carry the lantern through the dusk hedge. Find the golden gate — the way out.</p>
+    </div>
+    <div class="seed-badge" title="Every hedge is grown from a seed number">
+      <span class="seed-label">Hedge No.</span>
+      <span id="seedValue" class="seed-value">—</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="The maze">
+      <canvas id="maze" width="880" height="640"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="panel" id="panelStart">
+          <h2>The hedge at gloaming</h2>
+          <p>You are the lantern-keeper, and the hedge has grown shut behind you.
+             Walk the winding paths to the <strong>golden gate</strong> marked
+             <strong>WAY OUT</strong>, gathering <strong>fireflies</strong> as you go.</p>
+          <p>Your parchment map inks itself only where your lantern has shone,
+             so a filled map is a map you have truly walked.</p>
+          <ul class="how">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> — walk (hold to keep going)</li>
+            <li><strong>Click</strong> any path — the keeper walks there by the shortest way</li>
+            <li><kbd>R</kbd> — restart this hedge &nbsp;·&nbsp; <kbd>N</kbd> — grow a new one</li>
+          </ul>
+          <button id="beginBtn" class="primary" type="button">Light the lantern</button>
+        </div>
+
+        <div class="panel hidden" id="panelWin">
+          <p class="win-kicker">The gate swings open</p>
+          <h2>You found the way out</h2>
+          <div id="winStars" class="stars" aria-label="Rating">★★★</div>
+          <dl class="results">
+            <div><dt>Time</dt><dd id="winTime">00:00</dd></div>
+            <div><dt>Steps</dt><dd id="winSteps">0</dd></div>
+            <div><dt>Fireflies</dt><dd id="winFlies">0 / 0</dd></div>
+            <div><dt>Map inked</dt><dd id="winMap">0%</dd></div>
+          </dl>
+          <p id="winNote" class="win-note"></p>
+          <div class="panel-buttons">
+            <button id="againBtn" class="primary" type="button">Grow a new hedge</button>
+            <button id="retryBtn" type="button">Walk this one again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rail" aria-label="Run details and exploration map">
+      <div class="hud" role="status">
+        <div class="hud-cell">
+          <span class="hud-label">Time</span>
+          <span id="hudTime" class="hud-value">00:00</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Steps</span>
+          <span id="hudSteps" class="hud-value">0</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Fireflies</span>
+          <span id="hudFlies" class="hud-value">0 / 0</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">Map inked</span>
+          <span id="hudMap" class="hud-value">0%</span>
+        </div>
+      </div>
+
+      <figure class="map-card">
+        <figcaption>
+          <span>Your map — inked as you explore</span>
+          <span class="compass" title="The needle points toward the golden gate">
+            <span id="compassNeedle" class="needle">➤</span>
+            <span id="gateDistance" class="gate-distance"></span>
+          </span>
+        </figcaption>
+        <canvas id="minimap" width="312" height="228"></canvas>
+      </figure>
+
+      <div class="controls-card">
+        <div class="difficulty" role="group" aria-label="Hedge size">
+          <button type="button" data-size="sprout">Sprout</button>
+          <button type="button" data-size="hedge" class="active">Hedge</button>
+          <button type="button" data-size="labyrinth">Labyrinth</button>
+        </div>
+        <div class="control-row">
+          <button id="newBtn" type="button">New hedge</button>
+          <button id="restartBtn" type="button">Restart</button>
+          <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+        </div>
+        <p id="bestLine" class="best-line"></p>
+      </div>
+
+      <ul class="legend">
+        <li><span class="swatch swatch-keeper"></span> You, the lantern-keeper</li>
+        <li><span class="swatch swatch-gate"></span> Golden gate — the way out</li>
+        <li><span class="swatch swatch-fly"></span> Firefly — gather them all if you can</li>
+        <li><span class="swatch swatch-lit"></span> Path your lantern has lit</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>Keyboard: WASD / arrow keys · Mouse: click a path to walk there · Works fully offline</span>
+  </footer>
+</div>
+<script src="hedge.js"></script>
+</body>
+</html>
